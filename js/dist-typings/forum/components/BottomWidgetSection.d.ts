@@ -1,5 +1,4 @@
-import * as Mithril from 'mithril';
-import Component from 'flarum/common/Component';
-export default class BottomWidgetSection extends Component {
-    view(): Mithril.Children;
+import ScrollableWidgetSection from './ScrollableWidgetSection';
+export default class BottomWidgetSection extends ScrollableWidgetSection {
+    protected placement(): 'top' | 'bottom';
 }
