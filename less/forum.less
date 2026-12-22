@@ -20,15 +20,47 @@
   }
 }
 
+// Until core's page container reaches its full width (--container-hd, 1200px), a third
+// column squeezes the discussion list, so the end section goes under the sidebar.
+@media (min-width: @screen-desktop) and (max-width: 1199.98px) {
+  // Page--vertical already stacks its sidebar, content and widgets, and DiscussionPage has
+  // its sidebar on the other side.
+  .Page:not(.Page--vertical):not(.DiscussionPage) .Page-container:has(> .FofWidgets-sideNavAlt:not(:empty)) {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+
+    > .Page-sidebar {
+      grid-area: ~"1 / 1";
+
+      // An affixed nav (AffixedSidebar) would slide over the widgets below it. Affixing
+      // to the footer sets an inline position, hence !important.
+      .sideNav > ul {
+        position: static !important;
+        margin-top: 0;
+      }
+    }
+
+    > .Page-content {
+      grid-area: ~"1 / 2 / span 2";
+    }
+
+    > .FofWidgets-sideNavAlt {
+      grid-area: ~"2 / 1";
+      width: auto;
+      padding-top: 20px;
+    }
+  }
+}
+
 .FofWidgets {
   &-sideNavAlt {
     flex-shrink: 0;
-    margin-left: 30px;
     padding-top: 30px;
     width: 180px;
 
     @media @tablet, @phone {
-      margin: 0;
       width: auto;
     }
   }
