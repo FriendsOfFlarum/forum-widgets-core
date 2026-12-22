@@ -60,6 +60,10 @@
     grid-gap: 8px;
     gap: 8px;
 
+    .FoF-ForumWidgets-Widget-title {
+      max-width: 100%;
+    }
+
     &-container {
       --item-size: 40px;
       position: relative;
@@ -67,6 +71,7 @@
       align-items: center;
       justify-content: center;
       flex-grow: 1;
+      min-width: 0;
       padding: 16px;
       background: var(--control-bg-lighten-2);
       transition: filter 0.2s ease-in-out;
@@ -228,12 +233,14 @@
       grid-gap: 2px;
       gap: 2px;
       flex-grow: 1;
+      min-width: 0;
       list-style: none;
       margin: 0;
       padding: 0;
 
       > li {
         display: flex;
+        min-width: 0;
         min-height: 100px;
       }
     }

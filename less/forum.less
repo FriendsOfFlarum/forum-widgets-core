@@ -79,6 +79,10 @@
       flex-flow: row nowrap;
       -webkit-mask-image: linear-gradient(to right,#000 95%,rgba(0,0,0,0) 100%);
 
+      &:dir(rtl) {
+        -webkit-mask-image: linear-gradient(to left,#000 95%,rgba(0,0,0,0) 100%);
+      }
+
       > * {
         min-width: 200px;
       }
@@ -89,6 +93,11 @@
     @media @tablet, @phone {
       &--endScroll {
         -webkit-mask-image: none;
+
+        // Kept apart: a browser without :dir() support drops the whole selector list it is in.
+        &:dir(rtl) {
+          -webkit-mask-image: none;
+        }
       }
     }
   }
